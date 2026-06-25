@@ -25,7 +25,7 @@ const TIMELINE = [
   },
 ];
 
-type RsvpChoice = "solo" | "couple" | "decline" | null;
+type RsvpChoice = "жалгыз" | "бирге" | "келе албайм" | null;
 
 export function InvitationPage() {
   const [rsvp, setRsvp] = useState<RsvpChoice>(null);
