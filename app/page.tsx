@@ -1,5 +1,5 @@
-import { InvitationPage } from "./components/invitation-page";
+import { InvitationLoader } from "./components/invitation-loader";
 
 export default function Home() {
-  return <InvitationPage />;
+  return <InvitationLoader />;
 }

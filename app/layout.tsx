@@ -1,5 +1,10 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Great_Vibes, Nunito_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Cormorant_Garamond,
+  Great_Vibes,
+  Nunito_Sans,
+  Playfair_Display,
+} from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -10,14 +15,21 @@ const cormorant = Cormorant_Garamond({
 
 const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin"],
   weight: "400",
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const nunito = Nunito_Sans({
   variable: "--font-nunito",
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -32,6 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#fdf8f6",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,9 +59,9 @@ export default function RootLayout({
   return (
     <html
       lang="ky"
-      className={`${cormorant.variable} ${greatVibes.variable} ${nunito.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${greatVibes.variable} ${nunito.variable} ${playfair.variable}`}
     >
-      <body className="min-h-full">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
